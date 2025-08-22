@@ -1,7 +1,10 @@
-import React from 'react';
+import React, {useRef} from 'react';
+import Draggable from 'react-draggable';
 
 const Note = (props) => {
     console.log('Note component props:', props);
+
+    const nodeRef = useRef(null);
 
     const renderDeleteButton = () => {
         return(
@@ -47,12 +50,22 @@ const Note = (props) => {
 
     return (
         <div className="note">
-            <h2>{props.title}</h2>
-                <div>
-                    {renderDeleteButton()}
-                    {renderEditButton()}
-                </div>
-                    {renderNoteContent()}
+            <Draggable
+                nodeRef={nodeRef}
+                position={{x: props.x, y: props.y}}
+                handle='.drag-me'
+                onDrag={(e, data) => {
+                    props.editNote({ x: data.x, y: data.y });
+                }}
+                >
+                    <div className='drag-me' ref={nodeRef}>
+                        <div>
+                            {renderDeleteButton()}
+                            {renderEditButton()}
+                        </div>
+                        {renderNoteContent()}
+                    </div>
+            </Draggable>
             <br></br>
         </div>
     );
