@@ -35,9 +35,24 @@ function App(props) {
             })
         );}
 
+    function addNote(){
+        const newId = Date.now(); // simple unique id based on timestamp
+        setNotes(
+            produce((draft) => {
+                draft[newId] = {
+                    title: 'New Note',
+                    text: 'This is a new note.',
+                    x: 100,
+                    y: 100,
+                    zIndex: 1
+                };
+            })
+        );
+    }
+
     return(
         <div>
-    <NewNoteButton />
+    <NewNoteButton addNote={addNote}/>
 
     {Object.entries(notes).map(([id, note]) => (
         <div key={id}>
