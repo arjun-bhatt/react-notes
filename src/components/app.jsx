@@ -26,6 +26,7 @@ function App(props) {
         };
 
     const [notes, setNotes] = React.useState(initialState);
+    const [IDofCurrentlyEditedNote, setIDofCurrentlyEditedNote] = React.useState();
 
     function deleteNote(id){
         setNotes(
@@ -50,6 +51,25 @@ function App(props) {
         );
     }
 
+    function editNote(id, updatedFields) {
+        console.log('editNote called for id:', id, 'with fields:', updatedFields);
+        setNotes(
+            produce((draft) => {
+                if (draft[id]) {
+                    draft[id] = { ...draft[id], ...updatedFields };
+                }
+                else {
+                    console.log(`Note with id ${id} not found. How the fuck did you even do this.`);
+                }
+            })
+        );
+    }
+
+    function beginEditingNote(IDofNoteWithEditAttempt) {
+        console.log('entering edit mode! IDofCurrentlyEditedNote =', IDofCurrentlyEditedNote, 'updating to:', IDofNoteWithEditAttempt);
+        setIDofCurrentlyEditedNote(IDofNoteWithEditAttempt);
+        }
+
     return(
         <div>
     <NewNoteButton addNote={addNote}/>
@@ -58,12 +78,16 @@ function App(props) {
         <div key={id}>
             <Note
                 id={id}
+                editingID={IDofCurrentlyEditedNote} //I want every note to know which note is being edited
                 title={note.title}
                 text={note.text}
                 x={note.x}
                 y={note.y}
                 zIndex={note.zIndex}
-                deleteNote={() => deleteNote(id)}
+                deleteNote={() => deleteNote(id)} // so you are always passing the note's ID here, so in the Note component you don't need to specify anything
+                editNote={(updatedFields) => editNote(id, updatedFields)} //maybe needs an ID next to updatedFields? 
+                beginEditingNote={(IDofNoteWithEditAttempt) => beginEditingNote(IDofNoteWithEditAttempt)} 
+                // while here, you do want to specify the parameter passed to the editing function is whatever is sent from the Note component
             />
         </div>
     ))}

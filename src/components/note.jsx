@@ -2,17 +2,57 @@ import React from 'react';
 
 const Note = (props) => {
     console.log('Note component props:', props);
+
+    const renderDeleteButton = () => {
+        return(
+            <button onClick={props.deleteNote}>delete note</button>
+        );};
+
+    const renderEditButton = () => {
+        if (props.editingID == props.id) {
+            return(<button onClick={() => {props.beginEditingNote('jg');}}> save note</button>);
+        }
+        if (props.editingID != props.id) {
+            return(<button onClick={() => {props.beginEditingNote(props.id);}}> edit note</button>);
+        }
+        else {
+            return(<p> you should never see this text</p>);
+        };
+    };
+    
+    const renderNoteContent = () => {
+        if (props.editingID == props.id) {
+            return(
+                <div>
+                    <input
+                        type="text"
+                        value={props.title}
+                        onChange={(e) => props.editNote({ title: e.target.value })}
+                        />
+                    <textarea
+                        value={props.text}
+                        onChange={(e) => props.editNote({ text: e.target.value })}
+                        />
+                </div>
+            );
+        } else {
+            return(
+                <div>
+                    <h2>{props.title}</h2>
+                    <p>{props.text}</p>
+                </div>
+            );
+        }
+    };
+
     return (
         <div className="note">
             <h2>{props.title}</h2>
                 <div>
-                    <button onClick={() => {
-                        props.deleteNote(props.id);
-                    }}>
-                     delete note</button> 
-            <button> edit note</button>
-            </div>
-            <p>{props.text} {props.id} {props.x} {props.y} {props.zIndex}</p>
+                    {renderDeleteButton()}
+                    {renderEditButton()}
+                </div>
+                    {renderNoteContent()}
             <br></br>
         </div>
     );
