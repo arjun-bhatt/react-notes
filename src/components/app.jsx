@@ -25,17 +25,15 @@ function App(props) {
                 zIndex: 26}
         };
 
-    const [notes,] = React.useState(initialState);
+    const [notes, setNotes] = React.useState(initialState);
 
     function deleteNote(id){
-        console.log('delete note called for id:', id);
-         return produce((draftState) => {
-            console.log('draftState before deletion:', draftState);
-            delete draftState.id;} // and theoretically produce makes this the new baseState
-         );
-         }
-
-    console.log('notes =', notes);
+        setNotes(
+            produce((draft) => {
+                console.log('delete note called for id:', id, 'draft =', draft);
+                delete draft[id]; // so your error was previously using draft.id, when you need draft[id]
+            })
+        );}
 
     return(
         <div>
