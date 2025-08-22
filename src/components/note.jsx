@@ -1,5 +1,7 @@
 import React, {useRef} from 'react';
 import Draggable from 'react-draggable';
+import ReactMarkdown from 'react-markdown';
+
 
 const Note = (props) => {
     console.log('Note component props:', props);
@@ -41,8 +43,8 @@ const Note = (props) => {
         } else {
             return(
                 <div>
-                    <h2>{props.title}</h2>
-                    <p>{props.text}</p>
+                    <ReactMarkdown>{props.title || ''}</ReactMarkdown>
+                    <ReactMarkdown>{props.text || ''}</ReactMarkdown>
                 </div>
             );
         }
